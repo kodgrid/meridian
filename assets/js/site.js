@@ -2,6 +2,21 @@
   var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.06});
   document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*40)+'ms';io.observe(el);});
+  // mobile nav
+  var mbtn=document.querySelector('.menu-btn'), mnav=document.getElementById('primary-nav');
+  if(mbtn&&mnav){
+    var label=mbtn.textContent.trim();
+    var setOpen=function(open){
+      mnav.classList.toggle('is-open',open);
+      mbtn.setAttribute('aria-expanded',open?'true':'false');
+      mbtn.textContent=open?'Close':label;
+      document.body.style.overflow=open?'hidden':'';
+    };
+    mbtn.addEventListener('click',function(){setOpen(!mnav.classList.contains('is-open'));});
+    mnav.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+    window.addEventListener('resize',function(){if(window.innerWidth>820)setOpen(false);});
+  }
   // index hover preview
   var pv=document.createElement('div'); pv.className='idx__preview'; document.body.appendChild(pv);
   var cache={};
